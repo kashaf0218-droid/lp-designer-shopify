@@ -1,0 +1,56 @@
+<div class="lp-email-signup" style="
+  padding: 6rem 4rem;
+  text-align: center;
+  background-color: #F5F1EA;
+">
+  <div style="max-width: 48rem; margin: 0 auto;">
+    <h3 style="
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      color: #0A0A0A;
+      margin-bottom: 1.2rem;
+    ">Join the inner circle.</h3>
+    <p style="
+      font-family: 'Inter', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #8A8A8A;
+      margin-bottom: 2.4rem;
+      line-height: 1.7;
+    ">
+      No spam. Just first access to new arrivals, local events, and the occasional style tip.
+    </p>
+
+    {% form 'customer' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div style="display: flex; gap: 1.2rem; max-width: 40rem; margin: 0 auto;">
+        <input
+          type="email"
+          name="contact[email]"
+          placeholder="Your email address"
+          required
+          style="
+            flex: 1;
+            padding: 1.4rem 1.6rem;
+            border: 1px solid rgba(10, 10, 10, 0.1);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            border-radius: 0;
+            background-color: white;
+          "
+        >
+        <button type="submit" class="button button--primary" style="white-space: nowrap;">
+          Sign Up
+        </button>
+      </div>
+    {% endform %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP Email Signup",
+  "settings": []
+}
+{% endschema %}

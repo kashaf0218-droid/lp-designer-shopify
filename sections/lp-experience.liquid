@@ -1,0 +1,80 @@
+<div class="lp-experience">
+  {%- if section.settings.image != blank -%}
+    <img
+      src="{{ section.settings.image | img_url: '1000x' }}"
+      alt="{{ section.settings.image.alt | escape }}"
+      class="lp-experience__image"
+      loading="lazy"
+    >
+  {%- else -%}
+    <div class="lp-experience__image" style="background-color: #e8e3d9;"></div>
+  {%- endif -%}
+
+  <div class="lp-experience__content">
+    {%- if section.settings.tag != blank -%}
+      <p class="lp-experience__tag">{{ section.settings.tag | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="lp-experience__title">{{ section.settings.title | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="lp-experience__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <div>
+        <a href="{{ section.settings.button_link }}" class="button button--secondary">
+          {{ section.settings.button_label | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP Experience",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Tag",
+      "default": "The Experience"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "More than a shop — it's a vibe."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Body text",
+      "default": "Forget the traditional luxury retail experience. At L&P, we've created a sanctuary for those who appreciate the finer things without the fuss. Step into our North Fort Myers boutique for a drink, a conversation, and a wardrobe upgrade that feels as good as it looks."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Visit Us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP Experience"
+    }
+  ]
+}
+{% endschema %}

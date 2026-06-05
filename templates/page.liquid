@@ -1,0 +1,31 @@
+<!-- L&P Designer — Page Template (for Our Story, Visit Us, Shipping & Returns, Contact) -->
+<!-- In Shopify: Create pages and assign this template -->
+
+<div>
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'page_content' -%}
+        <div class="page-width" style="padding: 8rem 4rem; max-width: 80rem; margin: 0 auto;">
+          {{ page.content }}
+        </div>
+    {%- endcase -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "LP Page",
+  "blocks": [
+    {
+      "type": "page_content",
+      "name": "Page Content",
+      "settings": []
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP Page"
+    }
+  ]
+}
+{% endschema %}

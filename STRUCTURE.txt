@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# ================================================================
+# L&P Designer — Shopify Theme File Structure
+# ================================================================
+# This tree shows the complete Dawn theme customization package.
+# To deploy: Upload these files to Shopify Admin → Online Store → Actions → Edit code
+# ================================================================
+
+lp-shopify-theme/
+├── README.md                     # Full setup instructions
+├── collections-setup.md          # Collection configuration guide
+├── lp-homepage-prototype.html    # Standalone browser preview
+
+├── assets/
+│   └── lp-brand.css              # BRAND: All custom CSS (colors, typography, buttons)
+
+├── config/
+│   └── settings_data.json        # CONFIG: Brand color & typography presets
+
+├── layout/
+│   └── theme.liquid              # (Use Dawn default — add lp-brand.css <link> in <head>)
+
+├── sections/
+│   ├── lp-hero.liquid            # HOMEPAGE 1: Full-screen hero with image overlay
+│   ├── lp-pillars.liquid         # HOMEPAGE 2: 3-column "The Pillars" feature strip
+│   ├── lp-experience.liquid      # HOMEPAGE 3: Split layout - boutique experience
+│   ├── lp-collections-preview.liquid  # HOMEPAGE 4: 3-card collection grid
+│   ├── lp-signature-cta.liquid   # HOMEPAGE 5: Dark background call-to-action
+│   ├── lp-our-story.liquid       # PAGE: Our Story narrative
+│   ├── lp-visit-us.liquid        # PAGE: Store location, hours, map
+│   ├── lp-shipping-returns.liquid # PAGE: Shipping & returns policy
+│   └── lp-contact.liquid         # PAGE: Contact form + info
+
+├── snippets/
+│   └── lp-email-signup.liquid    # NEWSLETTER: Email capture form
+
+├── templates/
+│   ├── index.liquid              # HOMEPAGE template
+│   ├── product.liquid            # PRODUCT: Conversion-optimized product page
+│   ├── page.liquid               # PAGE: Generic page template
+│   ├── page.our-story.liquid     # PAGE: Custom Our Story template
+│   ├── page.visit-us.liquid      # PAGE: Custom Visit Us template (maps to lp-visit-us section)
+│   ├── page.shipping-returns.liquid  # PAGE: Custom Shipping & Returns
+│   └── page.contact.liquid       # PAGE: Custom Contact (maps to lp-contact section)
+
+└── templates/customers/
+    └── (Dawn defaults — account, login, register, etc.)
+
+# ================================================================
+# IMPLEMENTATION ORDER:
+# 1. Install Dawn theme from Shopify Theme Store (free)
+# 2. Upload assets/lp-brand.css → link in theme.liquid
+# 3. Upload sections/*.liquid → Sections folder
+# 4. Upload templates/*.liquid → Templates folder
+# 5. Create Pages in Shopify Admin → assign custom templates
+# 6. Create Collections per collections-setup.md
+# 7. Configure Colors & Typography per README.md
+# 8. Build Homepage in Theme Editor (add sections in order)
+# ================================================================

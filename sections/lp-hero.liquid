@@ -1,0 +1,123 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .lp-hero__title {
+      font-size: {{ section.settings.mobile_heading_size }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="lp-hero">
+  {%- if section.settings.image != blank -%}
+    <img
+      src="{{ section.settings.image | img_url: '2000x' }}"
+      alt="{{ section.settings.image.alt | escape }}"
+      class="lp-hero__image"
+      loading="eager"
+      fetchpriority="high"
+    >
+    <div class="lp-hero__overlay"></div>
+  {%- endif -%}
+
+  <div class="lp-hero__content page-width">
+    {%- if section.settings.subtitle != blank -%}
+      <p class="lp-hero__subtitle lp-fade-in">{{ section.settings.subtitle | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.title != blank -%}
+      <h1 class="lp-hero__title lp-fade-in lp-fade-in--delay-1">{{ section.settings.title | escape }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.text != blank -%}
+      <p class="lp-hero__text lp-fade-in lp-fade-in--delay-2">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+
+    <div class="lp-hero__actions lp-fade-in lp-fade-in--delay-3">
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a href="{{ section.settings.button_link }}" class="button button--primary">
+          {{ section.settings.button_label | escape }}
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.secondary_label != blank and section.settings.secondary_link != blank -%}
+        <a href="{{ section.settings.secondary_link }}" class="lp-hero__cta-secondary">
+          {{ section.settings.secondary_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "New Collection"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Designed to Fit. Made to Stand Out."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Premium quality. Uncompromising fit. Luxury you can actually wear every day."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label",
+      "default": "Shop the Collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label",
+      "default": "The Experience"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile heading size",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP Hero"
+    }
+  ]
+}
+{% endschema %}

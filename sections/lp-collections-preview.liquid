@@ -1,0 +1,105 @@
+<div class="lp-collections">
+  <div class="lp-collections__header">
+    {%- if section.settings.title != blank -%}
+      <h2 class="lp-collections__title">{{ section.settings.title | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subtitle != blank -%}
+      <p class="lp-collections__subtitle">{{ section.settings.subtitle | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="lp-collections__grid">
+    {%- for block in section.blocks -%}
+      <a href="{{ block.settings.collection_url }}" class="lp-collection-card" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <img
+            src="{{ block.settings.image | img_url: '800x' }}"
+            alt="{{ block.settings.title | escape }}"
+            class="lp-collection-card__image"
+            loading="lazy"
+          >
+        {%- else -%}
+          <div class="lp-collection-card__image" style="background-color: #e8e3d9;"></div>
+        {%- endif -%}
+        <div class="lp-collection-card__overlay">
+          <h3 class="lp-collection-card__name">{{ block.settings.title | escape }}</h3>
+          <span class="lp-collection-card__link">
+            Shop Now →
+          </span>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP Collections Preview",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Curated collections for every occasion"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Collection image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Collection name",
+          "default": "New Arrivals"
+        },
+        {
+          "type": "url",
+          "id": "collection_url",
+          "label": "Collection link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP Collections Preview",
+      "blocks": [
+        {
+          "type": "collection",
+          "settings": {
+            "title": "New Arrivals"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Best Sellers"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "title": "Essentials"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

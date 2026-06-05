@@ -1,0 +1,90 @@
+<div class="product page-width">
+  <div class="product__media-wrapper">
+    {%- for media in product.media -%}
+      {%- if media.media_type == 'image' -%}
+        <img
+          src="{{ media | img_url: '1000x' }}"
+          alt="{{ media.alt | escape }}"
+          loading="lazy"
+          style="width: 100%; margin-bottom: 2rem;"
+        >
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="product__info-wrapper">
+    <h1 class="product__title">{{ product.title }}</h1>
+
+    <div class="product__price">
+      {{ product.price | money }}
+      {%- if product.compare_at_price > product.price -%}
+        <span style="text-decoration: line-through; color: var(--color-lp-gray); margin-left: 1rem;">
+          {{ product.compare_at_price | money }}
+        </span>
+      {%- endif -%}
+    </div>
+
+    {%- if product.description != blank -%}
+      <div class="product__description">
+        {{ product.description }}
+      </div>
+    {%- endif -%}
+
+    {%- form 'product', product -%}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+      {%- if product.variants.size > 1 -%}
+        <div style="margin-bottom: 2.4rem;">
+          <label style="
+            display: block;
+            font-family: var(--font-body-family);
+            font-size: 1.3rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-lp-gray);
+            margin-bottom: 1rem;
+          ">Size</label>
+          <select name="id" style="
+            width: 100%;
+            padding: 1.2rem;
+            border: 1px solid #ddd;
+            font-family: var(--font-body-family);
+            font-size: 1.5rem;
+            border-radius: 0;
+            background-color: white;
+          ">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %}>
+                {{ variant.title }} — {{ variant.price | money }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+
+      <button type="submit" name="add" class="button button--primary" style="width: 100%;">
+        Add to Cart
+      </button>
+    {%- endform -%}
+
+    {%- if section.settings.show_share -%}
+      <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(0,0,0,0.06);">
+        <p style="font-family: var(--font-body-family); font-size: 1.3rem; color: var(--color-lp-gray);">Share this product</p>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "Show share buttons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

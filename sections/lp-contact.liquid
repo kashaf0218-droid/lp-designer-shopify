@@ -1,0 +1,182 @@
+<div class="page-width" style="padding: 8rem 4rem; max-width: 80rem; margin: 0 auto;">
+  <div style="margin-bottom: 4rem; text-align: center;">
+    <p style="
+      font-family: 'Inter', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #C6A96B;
+      margin-bottom: 1.6rem;
+    ">Contact</p>
+    <h1 style="
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 400;
+      color: #0A0A0A;
+      line-height: 1.1;
+      margin-bottom: 1.6rem;
+    ">We'd love to hear from you.</h1>
+    <p style="
+      font-family: 'Inter', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: #8A8A8A;
+    ">
+      Questions about fit, your order, or just want to say hello? Reach out.
+    </p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;">
+    <!-- Contact Form -->
+    <div>
+      {% form 'contact' %}
+        <div style="margin-bottom: 2rem;">
+          <label style="
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #8A8A8A;
+            margin-bottom: 0.8rem;
+          ">Name</label>
+          <input type="text" name="contact[name]" required
+            style="
+              width: 100%;
+              padding: 1.4rem 1.6rem;
+              border: 1px solid #ddd;
+              font-family: 'Inter', sans-serif;
+              font-size: 1.5rem;
+              border-radius: 0;
+              background-color: #F5F1EA;
+            "
+            placeholder="Your name"
+          >
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+          <label style="
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #8A8A8A;
+            margin-bottom: 0.8rem;
+          ">Email</label>
+          <input type="email" name="contact[email]" required
+            style="
+              width: 100%;
+              padding: 1.4rem 1.6rem;
+              border: 1px solid #ddd;
+              font-family: 'Inter', sans-serif;
+              font-size: 1.5rem;
+              border-radius: 0;
+              background-color: #F5F1EA;
+            "
+            placeholder="your@email.com"
+          >
+        </div>
+
+        <div style="margin-bottom: 2.4rem;">
+          <label style="
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #8A8A8A;
+            margin-bottom: 0.8rem;
+          ">Message</label>
+          <textarea name="contact[body]" required rows="5"
+            style="
+              width: 100%;
+              padding: 1.4rem 1.6rem;
+              border: 1px solid #ddd;
+              font-family: 'Inter', sans-serif;
+              font-size: 1.5rem;
+              border-radius: 0;
+              background-color: #F5F1EA;
+              resize: vertical;
+            "
+            placeholder="How can we help?"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="button button--primary">
+          Send Message
+        </button>
+      {% endform %}
+    </div>
+
+    <!-- Contact Info -->
+    <div>
+      <div style="margin-bottom: 3.2rem;">
+        <h3 style="
+          font-family: 'Playfair Display', serif;
+          font-size: 2rem;
+          font-weight: 400;
+          color: #0A0A0A;
+          margin-bottom: 1.2rem;
+        ">Visit Us</h3>
+        <p style="
+          font-family: 'Inter', sans-serif;
+          font-size: 1.5rem;
+          font-weight: 300;
+          color: #8A8A8A;
+          line-height: 1.7;
+        ">
+          1246 N Tamiami Trl #6<br>
+          North Fort Myers, FL 33903
+        </p>
+      </div>
+
+      <div style="margin-bottom: 3.2rem;">
+        <h3 style="
+          font-family: 'Playfair Display', serif;
+          font-size: 2rem;
+          font-weight: 400;
+          color: #0A0A0A;
+          margin-bottom: 1.2rem;
+        ">Hours</h3>
+        <p style="
+          font-family: 'Inter', sans-serif;
+          font-size: 1.5rem;
+          font-weight: 300;
+          color: #8A8A8A;
+          line-height: 2;
+        ">
+          Mon–Fri: 10 AM – 7 PM<br>
+          Saturday: 10 AM – 6 PM<br>
+          Sunday: 11 AM – 5 PM
+        </p>
+      </div>
+
+      <div>
+        <h3 style="
+          font-family: 'Playfair Display', serif;
+          font-size: 2rem;
+          font-weight: 400;
+          color: #0A0A0A;
+          margin-bottom: 1.2rem;
+        ">Follow Us</h3>
+        <p style="
+          font-family: 'Inter', sans-serif;
+          font-size: 1.5rem;
+          font-weight: 300;
+          color: #C6A96B;
+          line-height: 1.7;
+        ">
+          @LPDesigner
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact",
+  "settings": []
+}
+{% endschema %}

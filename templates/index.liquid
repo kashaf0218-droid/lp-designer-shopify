@@ -1,0 +1,22 @@
+<!-- L&P Designer — Homepage Template (Dawn Theme) -->
+<!-- Sections are added via Theme Editor in the following order:
+     1. LP Hero
+     2. LP Pillars
+     3. LP Experience
+     4. LP Collections Preview
+     5. LP Signature CTA
+     6. LP Email Signup (optional)
+-->
+
+<div>
+  {%- for section in content_for_index -%}
+    {%- render section -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "LP Homepage",
+  "settings": []
+}
+{% endschema %}

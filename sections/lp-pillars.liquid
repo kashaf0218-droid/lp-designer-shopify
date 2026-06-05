@@ -1,0 +1,83 @@
+<div class="lp-pillars">
+  <div class="lp-pillars__grid">
+    {%- for block in section.blocks -%}
+      <div class="lp-pillars__item lp-fade-in" {{ block.shopify_attributes }}>
+        {%- if block.settings.icon_svg != blank -%}
+          <div class="lp-pillars__icon">
+            {{ block.settings.icon_svg }}
+          </div>
+        {%- endif -%}
+        {%- if block.settings.title != blank -%}
+          <h3 class="lp-pillars__title">{{ block.settings.title | escape }}</h3>
+        {%- endif -%}
+        {%- if block.settings.text != blank -%}
+          <p class="lp-pillars__text">{{ block.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP Pillars",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon_svg",
+          "label": "Icon SVG",
+          "info": "Paste inline SVG for the icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "The Perfect Fit"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Precision tailoring that feels like it was made just for you."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "LP Pillars",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "The Perfect Fit",
+            "text": "Precision tailoring that feels like it was made just for you."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Premium Variety",
+            "text": "Hand-selected pieces designed to effortlessly elevate your daily rotation."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Real Customer Care",
+            "text": "Unpretentious service. Genuine connection. Luxury that knows your name."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
